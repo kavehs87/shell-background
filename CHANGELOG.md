@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.8.0] - 2026-12-15
+
+- Works again on Windows with Git Bash under pi 1.8+: pi now passes the command
+  in the `PI_BASH_COMMAND` environment variable (its shells cut a long quoted
+  argument and split an unquoted one at newlines), so the spawn reads the
+  `env` command transport and puts the command in the child's environment
+  rather than argv — every bash call was failing before (#7, #8, thanks
+  @chigkim). Requires pi 1.8.0 or later.
+- A foreground command stays referenced while pi waits for its exit and output
+  drain; the child is `unref`'d only when it moves to the background. Fixes a
+  headless `pi -p` run ending after a foreground command's `tool_execution_start`
+  with no result (#5, thanks @evgenyigumnov).
+- New `maxWaitSec` setting (1–300, default 300) caps a single `shell_status`
+  `wait` so an interactive session can let user messages interleave with a
+  long-running job (#6, thanks @bozaro).
+
 ## [0.7.0] - 2026-11-03
 
 - a job killed after /reload reads as killed on Windows, not failed
